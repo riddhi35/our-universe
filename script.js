@@ -182,7 +182,7 @@ CONFIG.reasons.forEach((r) => {
 /* ---------- Friendship vs love split ---------- */
 CONFIG.evolve.friendship.forEach(t => $("#friendList").append(el("li", "", t)));
 CONFIG.evolve.love.forEach(t => $("#loveList").append(el("li", "", t)));
-$("#splitRange").addEventListener("input", (e) => $("#split").style.setProperty("--p", e.target.value + "%"));
+$("#splitRange").addEventListener("input", (e) => $("#split").style.setProperty("--p", (100 - e.target.value) + "%"));
 
 /* ---------- Final surprise ---------- */
 $("#finalTitle").textContent = CONFIG.finalTitle;

@@ -1,6 +1,102 @@
-/* extras.css: loads AFTER style.css and overrides/adds the upgrades */
+/* =====================================================================
+   extras.css: loads AFTER style.css, so it overrides it.
+   CHANGE THE LOOK HERE: every colour, font and opacity is a token below.
+   ===================================================================== */
 
-/* 2. Double French doors: two panels hinged at the outer edges */
+/* ---------- 0. TOKENS (edit these) ---------- */
+:root{
+  /* 1. Typography pairing: tall display serif + wide, clean sans */
+  --serif:'Instrument Serif','Cormorant Garamond',Georgia,serif;   /* headlines */
+  --sans:'Geist','Inter',system-ui,sans-serif;                     /* body + labels */
+  --hand:'Caveat',cursive;                                         /* letters + captions */
+
+  /* 2. Text opacity hierarchy (applied to --ink) */
+  --ink:var(--burgundy);   /* base text colour on light sections */
+  --o-high:.92;            /* headlines */
+  --o-mid:.70;             /* supporting copy */
+  --o-low:.60;             /* labels, metadata */
+
+  /* 3. Hero "star of the show" chart motif: warm orange to amber */
+  --chart-a:#ffb347;       /* amber (top of bars) */
+  --chart-b:#e8643c;       /* orange (bottom of bars) */
+  --chart-opacity:.22;     /* keep low so text stays readable */
+
+  /* 4. Visual rhyme: the angled corner repeated on buttons, cards, panels */
+  --accent:#d9a441;        /* corner colour */
+  --corner:20px;           /* corner size (buttons use 12px) */
+
+  /* 5. Glass + grain */
+  --glass-bg:rgba(255,255,255,.34);
+  --glass-border:rgba(255,255,255,.6);
+  --glass-blur:14px;
+  --grain:.07;             /* 0 = no grain, .12 = strong */
+}
+
+/* Dark sections use cream as their base ink, so the same opacity levels still work */
+.player-card,#final,.love{--ink:var(--cream)}
+/* Text tokens are declared on every scope so each one picks up its own --ink */
+:root,.player-card,#final,.love{
+  --text-1:color-mix(in srgb,var(--ink) calc(var(--o-high)*100%),transparent);
+  --text-2:color-mix(in srgb,var(--ink) calc(var(--o-mid)*100%),transparent);
+  --text-3:color-mix(in srgb,var(--ink) calc(var(--o-low)*100%),transparent);
+}
+html,body{overflow-x:clip}
+
+/* ---------- 1 + 2. Typography and opacity hierarchy ---------- */
+body{color:var(--text-1)}
+h1,h2,h3{font-weight:400;letter-spacing:-.01em;color:var(--text-1)}
+h2{line-height:1.02}
+p,.timeline p{color:var(--text-2)}
+.player-info p{color:var(--text-2)}
+.counter span,.note,.slider-label,.vgrid figure{color:var(--text-3)}
+.counter b{font-weight:400;color:var(--wine)}
+
+/* ---------- 3. Hero chart motif (angled bars, behind the text) ---------- */
+#hero{position:relative;isolation:isolate}
+#hero::before{
+  content:"";position:absolute;z-index:-1;
+  right:calc(50% - 50vw);bottom:0;width:min(760px,100vw);aspect-ratio:2/1;
+  background:linear-gradient(to top,var(--chart-b),var(--chart-a));
+  opacity:var(--chart-opacity);
+  /* seven rising bars with angled tops */
+  clip-path:polygon(3.3% 100%,3.3% 73.3%,12.5% 66.7%,12.5% 100%,16.7% 100%,16.7% 65.3%,25.8% 58.7%,25.8% 100%,30% 100%,30% 57.3%,39.2% 50.7%,39.2% 100%,43.3% 100%,43.3% 48.7%,52.5% 42%,52.5% 100%,56.7% 100%,56.7% 39.3%,65.8% 32.7%,65.8% 100%,70% 100%,70% 29.3%,79.2% 22.7%,79.2% 100%,83.3% 100%,83.3% 18.3%,92.5% 11.7%,92.5% 100%);
+  -webkit-mask-image:linear-gradient(to top,#000 40%,transparent 100%);
+  mask-image:linear-gradient(to top,#000 40%,transparent 100%);
+}
+
+/* ---------- 5. Glass surfaces + grain ---------- */
+.counter{
+  width:fit-content;padding:1rem 1.4rem;position:relative;
+  background:var(--glass-bg);
+  backdrop-filter:blur(var(--glass-blur)) saturate(180%);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(180%);
+  border:1px solid var(--glass-border);
+  border-top-color:rgba(255,255,255,.85);border-left-color:rgba(255,255,255,.85);
+  box-shadow:0 10px 30px rgba(74,20,36,.08);
+}
+.player-card{
+  position:relative;background:rgba(74,20,36,.78);
+  backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);
+  border:1px solid var(--gold);border-top-color:rgba(255,255,255,.4);border-left-color:rgba(255,255,255,.4);
+}
+/* grain: a fixed noise layer over everything, non-clickable */
+body::after{
+  content:"";position:fixed;inset:0;z-index:20;pointer-events:none;
+  opacity:var(--grain);mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- 4. Visual rhyme: one angled corner repeated everywhere ---------- */
+.btn,.pol,.letter,.vgrid figure,.frame,.split{position:relative}
+.btn::after,.pol::after,.player-card::after,.letter::after,
+.vgrid figure::after,.frame::after,.split::after,.counter::after{
+  content:"";position:absolute;top:0;right:0;width:var(--corner);height:var(--corner);
+  background:linear-gradient(to bottom left,var(--accent) 50%,transparent 50%);
+  pointer-events:none;z-index:2;
+}
+.btn{--corner:12px}
+
+/* ---------- Doors (intro) ---------- */
 #intro{background:none;perspective:1400px}
 .door{position:absolute;top:0;width:50%;height:100%;background:radial-gradient(circle at 50% 40%,var(--wine),var(--burgundy) 75%);transition:transform 1.5s cubic-bezier(.22,1,.36,1)}
 .door.l{left:0;transform-origin:left center;border-right:1px solid var(--gold)}
@@ -11,28 +107,51 @@
 .intro-inner{z-index:2;transition:opacity .4s}
 #intro.open .intro-inner,#intro.open canvas{opacity:0;transition:opacity .5s}
 
-/* 5 + 6. Physical push-button with an elastic rubber-band snap */
+/* ---------- Push-button + elastic snap ---------- */
 .btn{box-shadow:0 6px 0 #25080f;transition:transform .5s cubic-bezier(.68,-.6,.32,1.6),box-shadow .5s cubic-bezier(.68,-.6,.32,1.6),background .25s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 #25080f}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #25080f;transition-duration:.08s}
 .btn.ghost{box-shadow:0 6px 0 rgba(0,0,0,.35)}
 .pol,.card{transition:transform .5s cubic-bezier(.68,-.6,.32,1.6)}
 
-/* 7. Curtain reveal for the letter and the final message */
+/* ---------- Curtain reveal ---------- */
 @keyframes curtain{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 .letter,#finalMsg{animation:curtain 1.3s cubic-bezier(.22,1,.36,1)}
 
-/* 10. Frosted glass player card */
-.player-card{background:rgba(74,20,36,.78);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid var(--gold);border-top-color:rgba(255,255,255,.4);border-left-color:rgba(255,255,255,.4)}
-
-/* 15. Neon glow on the final title */
+/* ---------- Neon final title ---------- */
 #finalTitle{color:#fff;text-shadow:0 0 5px #fff,0 0 20px #ff9ec0,0 0 40px #ff9ec0,0 0 70px #b8975a}
 
-/* 13. Scroll-linked parallax on the hero photo (browsers that support it) */
+/* ---------- Scroll parallax on the hero photo ---------- */
 @keyframes drift{from{transform:rotate(1.5deg) translateY(0)}to{transform:rotate(1.5deg) translateY(-70px)}}
 @supports (animation-timeline:scroll()){.frame{animation:drift linear both;animation-timeline:scroll(root);animation-range:0 90vh}}
 
-/* Videos */
+/* ---------- Videos ---------- */
 .vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.6rem}
-.vgrid figure{background:#fff;padding:.6rem .6rem 1rem;box-shadow:0 8px 24px rgba(74,20,36,.18);text-align:center;font:1.5rem var(--hand)}
+.vgrid figure{background:#fff;padding:.6rem .6rem 1rem;box-shadow:0 8px 24px rgba(74,20,36,.18);text-align:center;font:1.5rem var(--hand);transition:transform .35s,box-shadow .35s}
 .vgrid video{width:100%;aspect-ratio:9/16;max-height:70vh;object-fit:cover;background:#000;display:block;margin-bottom:.5rem}
+
+/* ---------- Clean hover states (mouse only) ---------- */
+@media(hover:hover){
+  .vgrid figure:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(74,20,36,.24)}
+  .tabs button{transition:background .25s,color .25s}
+  .tabs button:hover{background:var(--blush)}
+  .tabs button[aria-selected=true]:hover{background:var(--rose)}
+  .tracks button{transition:color .2s,padding-left .2s}
+  .tracks button:hover{color:var(--gold);padding-left:.4rem}
+  .counter:hover{background:rgba(255,255,255,.48)}
+}
+
+/* ---------- Responsive rules ---------- */
+@media(max-width:640px){
+  section{padding:3.5rem 1rem}
+  h2{margin-bottom:1.8rem}
+  .counter{gap:.8rem;padding:.8rem 1rem}
+  .counter b{font-size:1.9rem}
+  .counter div{min-width:3rem}
+  #hero{gap:2rem;padding-top:2rem}
+  #hero::before{width:100vw;opacity:calc(var(--chart-opacity)*.65)}
+  .vgrid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .letter{padding:1.5rem;font-size:1.5rem}
+  :root{--corner:16px}
+}
+@media(min-width:1100px){#hero::before{width:860px}}

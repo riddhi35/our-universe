@@ -1,0 +1,38 @@
+/* extras.css: loads AFTER style.css and overrides/adds the upgrades */
+
+/* 2. Double French doors: two panels hinged at the outer edges */
+#intro{background:none;perspective:1400px}
+.door{position:absolute;top:0;width:50%;height:100%;background:radial-gradient(circle at 50% 40%,var(--wine),var(--burgundy) 75%);transition:transform 1.5s cubic-bezier(.22,1,.36,1)}
+.door.l{left:0;transform-origin:left center;border-right:1px solid var(--gold)}
+.door.r{right:0;transform-origin:right center;border-left:1px solid var(--gold)}
+#intro.open .l{transform:rotateY(-100deg)}
+#intro.open .r{transform:rotateY(100deg)}
+#intro canvas{z-index:1;pointer-events:none}
+.intro-inner{z-index:2;transition:opacity .4s}
+#intro.open .intro-inner,#intro.open canvas{opacity:0;transition:opacity .5s}
+
+/* 5 + 6. Physical push-button with an elastic rubber-band snap */
+.btn{box-shadow:0 6px 0 #25080f;transition:transform .5s cubic-bezier(.68,-.6,.32,1.6),box-shadow .5s cubic-bezier(.68,-.6,.32,1.6),background .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 #25080f}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #25080f;transition-duration:.08s}
+.btn.ghost{box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.pol,.card{transition:transform .5s cubic-bezier(.68,-.6,.32,1.6)}
+
+/* 7. Curtain reveal for the letter and the final message */
+@keyframes curtain{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.letter,#finalMsg{animation:curtain 1.3s cubic-bezier(.22,1,.36,1)}
+
+/* 10. Frosted glass player card */
+.player-card{background:rgba(74,20,36,.78);backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%);border:1px solid var(--gold);border-top-color:rgba(255,255,255,.4);border-left-color:rgba(255,255,255,.4)}
+
+/* 15. Neon glow on the final title */
+#finalTitle{color:#fff;text-shadow:0 0 5px #fff,0 0 20px #ff9ec0,0 0 40px #ff9ec0,0 0 70px #b8975a}
+
+/* 13. Scroll-linked parallax on the hero photo (browsers that support it) */
+@keyframes drift{from{transform:rotate(1.5deg) translateY(0)}to{transform:rotate(1.5deg) translateY(-70px)}}
+@supports (animation-timeline:scroll()){.frame{animation:drift linear both;animation-timeline:scroll(root);animation-range:0 90vh}}
+
+/* Videos */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.6rem}
+.vgrid figure{background:#fff;padding:.6rem .6rem 1rem;box-shadow:0 8px 24px rgba(74,20,36,.18);text-align:center;font:1.5rem var(--hand)}
+.vgrid video{width:100%;aspect-ratio:9/16;max-height:70vh;object-fit:cover;background:#000;display:block;margin-bottom:.5rem}

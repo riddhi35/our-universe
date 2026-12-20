@@ -155,3 +155,52 @@ body::after{
   :root{--corner:16px}
 }
 @media(min-width:1100px){#hero::before{width:860px}}
+/* =====================================================================
+   POLISH PASS: grid, calm spacing, readable icons, sliding story card
+   ===================================================================== */
+:root{
+  --m:24px;                 /* ONE margin used for page edges, gaps and card padding */
+  --photo-tone:saturate(.92) sepia(.1) contrast(1.02);  /* same warm tone on every photo */
+  --line-soft:rgba(184,151,90,.35);                     /* soft divider colour */
+  --hand:var(--sans);       /* captions now use the one clean font family */
+}
+
+/* ---------- Spacing + one font family ---------- */
+body{line-height:1.65}
+main>section:not(#hero){padding-block:4rem;padding-inline:max(var(--m),calc((100% - 1000px)/2))}
+#hero{padding-inline:var(--m)}
+h2{margin-bottom:1.75rem}
+.polaroids,.vgrid,.cards{gap:var(--m)}
+.pol,.vgrid figure{padding:12px 12px var(--m)}
+.pol,.vgrid figure,#lbCap{font:500 .95rem/1.5 var(--sans);color:var(--text-3);text-align:left}
+.letter{font-family:'Caveat',cursive}   /* the handwritten letter is the one deliberate exception */
+
+/* ---------- Same tone on every photo ---------- */
+.frame img,.timeline img,.pol img,dialog img,.vgrid video{filter:var(--photo-tone);border-radius:6px}
+.timeline img,.timeline .ph{border:0;border-radius:12px;max-width:100%}
+
+/* ---------- Softer dividers ---------- */
+.timeline{border-left-color:var(--line-soft)}
+.timeline li::before{background:var(--accent)}
+.frame,.split{border-color:var(--line-soft)}
+.tracks button{border-bottom-color:rgba(184,151,90,.2)}
+.tabs button{border-color:rgba(185,115,127,.5)}
+
+/* ---------- Icons over photos: small, high-contrast, thin-bordered containers ---------- */
+.close{top:12px;right:12px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  font-size:1.4rem;line-height:1;color:#fff;background:rgba(20,6,10,.72);
+  border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:3}
+.close:hover{background:#000}
+.pol::before{content:"⤢";position:absolute;top:18px;left:18px;width:30px;height:30px;display:grid;place-items:center;
+  border-radius:50%;font:600 1rem/1 var(--sans);color:#fff;background:rgba(20,6,10,.7);
+  border:1px solid rgba(255,255,255,.65);z-index:2;pointer-events:none}
+
+/* ---------- Story card slides up over the hero, with a sticky title ---------- */
+main>section:not(#hero){position:relative;z-index:1;background:var(--cream)}   /* later sections cover the hero as it scrolls away */
+#story{border-radius:28px 28px 0 0;box-shadow:0 -14px 40px rgba(74,20,36,.14);margin-top:-28px}
+#story h2{position:sticky;top:0;z-index:3;margin:0 0 1.25rem;padding:1rem 0;background:var(--cream)}
+@media(min-width:800px){
+  #hero{position:sticky;top:0;z-index:0}   /* the hero photo stays put while the card rises (desktop and tablet) */
+  #story{margin-top:0}
+}
+@media(max-width:640px){:root{--m:20px}}
